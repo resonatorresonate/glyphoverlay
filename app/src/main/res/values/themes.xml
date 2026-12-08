@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GlyphOverlay" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#FF00FF88</item>
+        <item name="colorPrimaryVariant">#FF00CC66</item>
+        <item name="colorOnPrimary">#FF000000</item>
+        <item name="android:windowBackground">#FF000000</item>
+    </style>
+</resources>

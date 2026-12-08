@@ -1,0 +1,44 @@
+# OpenCode session settings (personal dev tool permissions)
+/.claude/
+
+# Personal dev scripts (local paths hardcoded, not useful for others)
+/install_badges.ps1
+/start_resize.bat
+
+# Android generated files
+/local.properties
+/.gradle
+/build
+/app/build
+/app/.gradle
+
+# Signing credentials — NEVER commit these
+/keystore.properties
+/app/keystore/
+/keystore/
+*.jks
+*.keystore
+
+# IDE
+/.idea/workspace.xml
+/.idea/shelf/
+/.idea/deploymentTargetSelector.xml
+/.idea/appInsightsSettings.xml
+/.idea/.name
+
+# APKs and output artifacts
+*.apk
+*.aab
+*.aar
+output-metadata.json
+
+# Build leftovers from removed variants
+/app/*/release/
+/app/*/debug/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# macOS
+.DS_Store

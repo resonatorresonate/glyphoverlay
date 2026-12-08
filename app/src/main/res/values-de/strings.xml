@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deutsche Übersetzung. Wird automatisch verwendet, wenn die Systemsprache
+    Deutsch ist; ansonsten greift res/values/strings.xml (Englisch).
+
+    Jeder Schlüssel aus res/values/strings.xml muss auch hier stehen — fehlt einer,
+    fällt genau dieser Text still auf Englisch zurück und die Oberfläche wird wieder
+    gemischtsprachig.
+-->
+<resources>
+
+    <!-- ══ App / Titel ═══════════════════════════════════════════════════ -->
+    <string name="app_tagline">Made from Machina Crystals</string>
+    <string name="title_setup">Einrichtung</string>
+    <string name="title_settings">Einstellungen</string>
+    <string name="a11y_service_description">Zeichnet Glyph-Sequenzen automatisch, während GlyphOverlay läuft.</string>
+
+    <!-- ══ Allgemeine Aktionen ═══════════════════════════════════════════ -->
+    <string name="action_close">Schließen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_ok">OK</string>
+    <string name="action_unlock">Entsperren</string>
+    <string name="action_confirm">Bestätigen</string>
+    <string name="action_reset">Zurücksetzen</string>
+    <string name="action_export">EXPORT</string>
+    <string name="action_import">IMPORT</string>
+    <string name="action_clear">LEEREN</string>
+    <string name="action_open">ÖFFNEN</string>
+    <string name="hint_password">Passwort</string>
+
+    <!-- ══ Hauptbildschirm ═══════════════════════════════════════════════ -->
+    <string name="btn_start">START</string>
+    <string name="btn_stop">STOPP</string>
+    <string name="btn_settings">EINSTELLUNGEN</string>
+
+    <string name="status_ready">✔ Bereit</string>
+    <string name="status_active">✔ Aktiv</string>
+    <string name="status_stopped">■ Gestoppt</string>
+    <string name="status_blocked">✖ Blockiert</string>
+    <string name="status_limited">■ Eingeschränkt</string>
+    <string name="status_overlay_permission_required">✖ Overlay-Berechtigung nötig</string>
+    <string name="status_profile_required">✖ Geräteprofil erforderlich</string>
+    <string name="status_screen_capture_required">✖ Bildschirmaufnahme nötig</string>
+    <string name="status_confirm_screen_capture">■ Bildschirmaufnahme bestätigen</string>
+
+    <string name="health_dialog_title">GlyphOverlay-Status</string>
+    <string name="health_all_ready">✔ Alles ist bereit.</string>
+    <string name="health_details">Status-Details</string>
+    <string name="health_check_again">Erneut prüfen</string>
+
+    <!-- ══ Berechtigungen (Statusdialog und Einrichtungsassistent) ═══════ -->
+    <string name="perm_overlay_title">Über anderen Apps anzeigen</string>
+    <string name="perm_overlay_desc_short">Nötig, um das Overlay über Ingress anzuzeigen.</string>
+    <string name="perm_overlay_desc">Erlaubt es, das Overlay über Ingress zu legen. Ohne diese
+        Berechtigung kann das Overlay nicht angezeigt werden.</string>
+    <string name="perm_overlay_button">Overlay-Berechtigung öffnen</string>
+
+    <string name="perm_capture_title">Bildschirmaufnahme</string>
+    <string name="perm_capture_desc">Wird beim Drücken von START abgefragt und gilt für die laufende
+        Sitzung. Dieses Dialogfeld bestätigst du direkt in der App – hier ist nichts vorab
+        einzustellen.</string>
+
+    <string name="perm_notifications_title">Benachrichtigungen</string>
+    <string name="perm_notifications_desc_short">Ohne Benachrichtigungen kann der Dienst weniger zuverlässig laufen.</string>
+    <string name="perm_notifications_desc">Optional. Verbessert die Zuverlässigkeit des
+        Hintergrunddienstes, wenn Benachrichtigungen erlaubt sind.</string>
+    <string name="perm_notifications_button">Benachrichtigungs-Einstellungen öffnen</string>
+
+    <string name="perm_battery_title">Akku-Optimierung</string>
+    <string name="perm_battery_desc_short">Kann die Leistung im Hintergrund einschränken, wenn aktiv.</string>
+    <string name="perm_battery_desc">Optional. Ist die App von der Akku-Optimierung ausgenommen,
+        läuft der Hintergrunddienst stabiler.</string>
+    <string name="perm_battery_button">Akku-Einstellungen öffnen</string>
+
+    <string name="perm_a11y_title">Bedienungshilfen-Dienst</string>
+    <string name="perm_a11y_desc_short">Nötig für automatisches Glyph-Zeichnen, wenn GlyphA11y aktiv ist.</string>
+    <string name="perm_a11y_desc">Nur nötig, wenn die automatische Glyph-Eingabe aktiviert ist. Der
+        Dienst wird in den Android-Bedienungshilfen eingeschaltet.</string>
+    <string name="perm_a11y_button">Bedienungshilfen öffnen</string>
+
+    <!-- ══ Einrichtungsassistent ═════════════════════════════════════════ -->
+    <string name="setup_welcome_title">Willkommen bei GlyphOverlay</string>
+    <string name="setup_welcome_subtitle">Kurze Einrichtung. Erteile die Berechtigungen unten – dann bist du startklar.</string>
+    <string name="setup_disclaimer_title">Wichtiger Hinweis</string>
+    <string name="setup_disclaimer_body">Die Nutzung erfolgt auf eigenes Risiko. Die App automatisiert
+        Eingaben im Spiel; das kann gegen die Nutzungsbedingungen von Ingress verstoßen und Folgen
+        für dein Konto haben. Du bist für den Einsatz selbst verantwortlich.</string>
+    <string name="setup_finish_button">Verstanden – Einrichtung abschließen</string>
+    <string name="setup_status_granted">✔ Erteilt</string>
+    <string name="setup_status_pending">✖ Noch nicht erteilt</string>
+
+    <!-- ══ Geräteprofil ══════════════════════════════════════════════════ -->
+    <string name="profile_title">Geräteprofil</string>
+    <string name="profile_setup_desc">Lade die Profildatei (.json) für dein Gerät. Ohne sie startet das Overlay nicht.</string>
+    <string name="profile_button">PROFIL LADEN</string>
+    <string name="profile_loaded">✔ Geladen: %1$s</string>
+    <string name="profile_missing">✖ Kein Profil geladen</string>
+    <string name="profile_missing_short">Lade das Geräteprofil (.json) — bis dahin bleibt das Overlay gesperrt.</string>
+    <string name="profile_active">Aktiv: %1$s (Datei)</string>
+    <string name="profile_invalid">✖ Profildatei ist ungültig</string>
+    <string name="profile_remove_button">GERÄTEPROFIL ENTFERNEN</string>
+    <string name="toast_profile_imported">Geräteprofil geladen: %1$s</string>
+    <string name="toast_profile_cleared">Geräteprofil entfernt</string>
+    <string name="toast_profile_restart_required">Overlay neu starten, damit das neue Profil greift</string>
+    <string name="toast_profile_export_unavailable">Kein Profil geladen — nichts zu exportieren</string>
+    <string name="profile_none_short">keins</string>
+
+    <!-- ══ Einstellungen — Abschnitte ════════════════════════════════════ -->
+    <string name="settings_title">EINSTELLUNGEN</string>
+    <string name="section_overlay">OVERLAY</string>
+    <string name="section_app_settings">APP-EINSTELLUNGEN</string>
+    <string name="section_brain_check">BRAIN-CHECK</string>
+    <string name="section_device_profile">GERÄTEPROFIL</string>
+    <string name="section_database">DATENBANK</string>
+    <string name="section_glypha11y">GLYPHA11Y</string>
+    <string name="section_debug">DEBUG</string>
+    <string name="section_logs">PROTOKOLLE</string>
+
+    <!-- ══ Einstellungen — Overlay ═══════════════════════════════════════ -->
+    <string name="pref_show_large_glyph">Großes Overlay-Glyph anzeigen</string>
+    <string name="pref_show_instantly">Sofort anzeigen (ohne Animation)</string>
+    <string name="pref_show_mini_glyphs">Mini-Glyphen in den Slots anzeigen</string>
+
+    <string name="label_glyph_color">Glyph-Farbe</string>
+    <string name="color_standard_orange">Standard (Orange)</string>
+    <string name="color_blue">Blau</string>
+    <string name="color_green">Grün</string>
+    <string name="color_red">Rot</string>
+
+    <string name="label_mini_glyph_color">Mini-Glyph-Farbe</string>
+    <string name="color_current_default">Aktuell / Standard</string>
+    <string name="color_white">Weiß</string>
+    <string name="color_light_gray">Hellgrau</string>
+
+    <string name="label_glyph_thickness">Glyph-Stärke</string>
+    <string name="thickness_light">Dünn</string>
+    <string name="thickness_medium">Mittel</string>
+    <string name="thickness_large">Dick</string>
+
+    <!-- ══ Einstellungen — App ═══════════════════════════════════════════ -->
+    <string name="pref_light_mode">Heller Modus</string>
+    <string name="pref_prompt_capture_restart">Bei Neustart der Aufnahme fragen</string>
+    <string name="pref_prompt_capture_restart_sub">Bildschirmaufnahme erneut abfragen</string>
+    <string name="pref_setup_assistant">Setup-Assistent</string>
+    <string name="pref_setup_assistant_sub">Berechtigungen &amp; Hinweise erneut anzeigen</string>
+
+    <!-- ══ Einstellungen — Brain-Check ═══════════════════════════════════ -->
+    <string name="pref_brain_check_enable">Brain-Check aktivieren</string>
+    <string name="pref_brain_check_enable_sub">Lässt die App gelegentlich unangekündigt aussetzen
+        (Anzeige und/oder Auto-Zeichnen), damit du die Glyphen selbst erkennst/zeichnest.
+        Standardmäßig aktiv — Deaktivieren erfordert ein Passwort.</string>
+    <string name="brain_check_distraction_label">Ablenkung: %1$s</string>
+    <string name="brain_check_distraction_preview">Ablenkung: gering</string>
+    <string name="distraction_none">keine</string>
+    <string name="distraction_low">gering</string>
+    <string name="distraction_medium">mittel</string>
+    <string name="distraction_high">stark</string>
+    <string name="brain_check_status_display">Anzeige: Serie seit letztem Aussetzer = %1$d</string>
+    <string name="brain_check_status_a11y">Auto-Zeichnen: Serie seit letztem Aussetzer = %1$d</string>
+    <string name="brain_check_reset_button">SERIE ZURÜCKSETZEN</string>
+    <string name="toast_brain_check_streak_reset">Brain-Check-Serie zurückgesetzt</string>
+    <string name="brain_check_opt_out_title">Brain-Check deaktivieren</string>
+    <string name="brain_check_opt_out_message">Für den Opt-Out ist ein Passwort erforderlich.</string>
+    <string name="toast_brain_check_disabled">Brain-Check deaktiviert</string>
+
+    <!-- ══ Einstellungen — Datenbank ═════════════════════════════════════ -->
+    <string name="db_glyph_data">Glyph-Daten</string>
+    <string name="db_sequence_db">Sequenz-DB</string>
+    <string name="db_builtin">Integriert</string>
+    <string name="db_imported_glyphs">Importiert — %1$d Glyphen</string>
+    <string name="db_imported_sequences">Importiert - %1$d Sequenzen</string>
+    <string name="db_unusable">Datei unbrauchbar - integrierte Daten aktiv</string>
+    <string name="db_reset_button">AUF INTEGRIERT ZURÜCKSETZEN</string>
+    <string name="toast_db_reset">Auf integrierte Datenbank zurückgesetzt</string>
+    <string name="toast_glyphdata_imported">Glyph-Daten importiert: %1$d Glyphen</string>
+    <string name="toast_sequencedb_imported">Sequenz-DB importiert: %1$d Sequenzen</string>
+    <string name="toast_import_failed">Import fehlgeschlagen: %1$s</string>
+    <string name="toast_read_file_failed">Datei konnte nicht gelesen werden: %1$s</string>
+
+    <!-- ══ Einstellungen — GlyphA11y ═════════════════════════════════════ -->
+    <string name="pref_enable_glypha11y">GlyphA11y aktivieren</string>
+    <string name="label_draw_speed_profile">Zeichengeschwindigkeit</string>
+    <string name="a11y_speed_hint">Tippe ein Symbol an, um den Geschwindigkeitsbonus zu sehen. Flash ist in diesem Build evtl. nicht verfügbar.</string>
+    <string name="profile_balanced">Ausgewogen</string>
+    <string name="profile_flash">The Flash</string>
+    <string name="profile_suffix_node_adaptive">%1$s (knotenabhängig)</string>
+    <string name="speed_tier_small">2–15 Knoten</string>
+    <string name="speed_tier_medium">16–25 Knoten</string>
+    <string name="speed_tier_large">26+ Knoten</string>
+    <string name="speed_bonus_footer">Der Geschwindigkeitsbonus skaliert mit der Glyph-Länge.</string>
+    <string name="btn_enter_password">PASSWORT EINGEBEN</string>
+    <string name="dialog_password_title">Passwort</string>
+    <string name="toast_a11y_unlocked">GlyphA11y entsperrt</string>
+    <string name="toast_a11y_disabled">GlyphA11y deaktiviert</string>
+    <string name="toast_a11y_not_available">GlyphA11y ist in diesem APK nicht verfügbar</string>
+    <string name="toast_debug_unlocked">Debug-Einstellungen entsperrt</string>
+    <string name="toast_debug_not_available">Debug-Werkzeuge sind in diesem APK nicht verfügbar</string>
+    <string name="toast_wrong_password">Falsches Passwort</string>
+
+    <!-- ══ Einstellungen — Debug / Protokolle ════════════════════════════ -->
+    <string name="pref_debug_screenshots">Debug-Screenshots</string>
+    <string name="pref_debug_screenshots_sub">Knoten, Radius, Bitset, Schwellwerte, Statuszeilen</string>
+    <string name="pref_debug_overlay">Debug-Overlay / Routen</string>
+    <string name="btn_grab_screen_data">BILDSCHIRMDATEN ERFASSEN</string>
+    <string name="toast_not_available_in_build">In diesem Build nicht verfügbar</string>
+    <string name="toast_no_screenshots">Keine Screenshots vorhanden</string>
+    <string name="toast_screenshots_cleared">%1$d Datei(en) gelöscht</string>
+    <string name="log_crash_and_event">Absturz- &amp; Ereignisprotokoll</string>
+    <string name="toast_crash_log_cleared">Absturzprotokoll geleert</string>
+    <string name="toast_no_crash_log">Kein Absturzprotokoll vorhanden</string>
+    <string name="btn_save_settings">SPEICHERN</string>
+
+    <string name="chooser_export">Exportieren</string>
+    <string name="chooser_share_screen_data">screen_data.txt teilen</string>
+    <string name="subject_screen_data">GlyphOverlay-Bildschirmdaten</string>
+    <string name="subject_debug_screenshots">GlyphOverlay-Debug-Screenshots</string>
+    <string name="subject_crash_log">GlyphOverlay-Absturzprotokoll</string>
+
+    <!-- ══ Abzeichen / Agentenprofil ═════════════════════════════════════ -->
+
+
+    <string name="dialog_edit_agent_title">Agentenprofil bearbeiten</string>
+    <string name="hint_agent_name">Agentenname (max. 20)</string>
+
+    <string name="dialog_one_time_badge_title">Einmaliges Abzeichen</string>
+    <string name="hint_passcode">Passcode</string>
+    <string name="toast_badge_unlocked">✓ %1$s freigeschaltet!</string>
+    <string name="toast_badge_already_unlocked">%1$s ist bereits freigeschaltet.</string>
+    <string name="toast_unknown_passcode">Unbekannter Passcode.</string>
+    <string name="dialog_reset_stats_title">Alle Statistiken zurücksetzen</string>
+    <string name="dialog_reset_stats_message">Alle Glyph-Daten, Sequenzen, Hacks, Serien und
+        Abzeichen werden endgültig gelöscht.</string>
+    <string name="toast_stats_reset">Statistiken zurückgesetzt.</string>
+    <string name="chooser_export_stats">Statistiken exportieren</string>
+    <string name="subject_missing_glyphs">GlyphOverlay – fehlende Glyphen &amp; Sequenzen</string>
+
+
+    <!-- ══ Abzeichen-Definitionen ════════════════════════════════════════ -->
+
+
+
+    <!-- ══ Statistik-Export ══════════════════════════════════════════════ -->
+
+    <!-- ══ Benachrichtigungen ════════════════════════════════════════════ -->
+    <string name="notif_channel_overlay">Glyph-Overlay</string>
+    <string name="notif_overlay_title">Overlay läuft</string>
+    <string name="notif_overlay_text">GlyphOverlay — Made from Machina Crystals</string>
+    <string name="notif_action_restart_capture">Aufnahme neu starten</string>
+    <string name="notif_action_close">Schließen</string>
+
+    <string name="notif_channel_a11y">GlyphA11y-Status</string>
+    <string name="notif_channel_a11y_desc">Meldet, wenn das automatische Glyph-Zeichnen stoppt.</string>
+    <string name="notif_a11y_title">GlyphA11y gestoppt</string>
+    <string name="notif_a11y_text">Automatisches Glyph-Zeichnen ist inaktiv. Zum Reaktivieren tippen.</string>
+    <string name="notif_action_accessibility_settings">Bedienungshilfen</string>
+    <string name="notif_action_battery_settings">Akku-Einstellungen</string>
+    <string name="notif_action_miui_restrictions">MIUI: Einschränkungen aufheben</string>
+
+    <string name="a11y_dead_intro">GlyphA11y ist in den App-Einstellungen aktiviert, aber der Dienst läuft nicht.</string>
+    <string name="a11y_dead_causes">Häufige Ursachen:</string>
+    <string name="a11y_dead_cause_update">  • Ein Android-Update hat die Bedienungshilfen zurückgesetzt</string>
+    <string name="a11y_dead_cause_battery">  • Die Akku-Optimierung hat den Dienst beendet</string>
+    <string name="a11y_dead_cause_miui">  • MIUI-Hintergrundeinschränkungen (Xiaomi)</string>
+    <string name="a11y_dead_fix">Lösung:</string>
+    <string name="a11y_dead_fix_1">  1. Bedienungshilfen öffnen</string>
+    <string name="a11y_dead_fix_2">  2. GlyphOverlay suchen → AUS und wieder EIN schalten</string>
+    <string name="a11y_dead_fix_3_miui">  3. Apps → GlyphOverlay → Akku → Keine Einschränkungen</string>
+    <string name="a11y_dead_fix_4_miui">  4. Apps → GlyphOverlay → Autostart → Aktivieren</string>
+    <string name="a11y_dead_fix_3">  3. Apps → GlyphOverlay → Akku → Uneingeschränkt</string>
+
+    <string name="section_package_name">PAKETNAME</string>
+    <string name="package_name_title">Installiert als</string>
+    <string name="package_repack_button">APP UMBENENNEN</string>
+    <string name="package_repack_intro">Installiert als: %1$s\n\nWähle einen beliebigen Paketnamen oder tippe auf ZUFALL, um einen Vorschlag zu bekommen. Die App kopiert sich selbst, schreibt den neuen Namen in diese Kopie und bittet das System um die Installation. Signiert wird die Kopie mit einem auf diesem Gerät erzeugten Schlüssel, Android sieht sie also als eigene App.\n\nDas heißt: Overlay-Freigabe, Autodraw-Freigabe und Benachrichtigungen musst du danach erneut setzen, und das Geräteprofil ist in der neuen App noch einmal zu laden. Die bisherige App bleibt installiert, bis du sie selbst entfernst.</string>
+    <string name="package_repack_install">ERSTELLEN &amp; INSTALLIEREN</string>
+    <string name="package_repack_random">ZUFALL</string>
+    <string name="package_repack_working">Neues Paket wird erstellt…</string>
+    <string name="package_repack_failed">Umbenennen fehlgeschlagen: %1$s</string>
+    <string name="package_repack_unsupported">Nicht möglich: dieser Build ist auf mehrere APKs aufgeteilt</string>
+    <string name="package_repack_needs_installer">GlyphOverlay darf Apps installieren - bitte im nächsten Bildschirm erlauben</string>
+    <string name="package_repack_pending">Bitte die Installation im Systemdialog bestätigen</string>
+    <string name="package_repack_installed">Als %1$s installiert - die alte App kannst du jetzt entfernen</string>
+    <string name="package_repack_aborted">Installation abgebrochen</string>
+    <string name="package_repack_dex_left">Hinweis: %1$d Verweis(e) auf den alten Namen bleiben im Code</string>
+
+</resources>

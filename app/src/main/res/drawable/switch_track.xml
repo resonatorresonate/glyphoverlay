@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- ON: roter Track -->
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="#FFCC0000"/>
+        </shape>
+    </item>
+    <!-- OFF: grauer Track, deutlich sichtbar -->
+    <item android:state_checked="false">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="#FF555555"/>
+        </shape>
+    </item>
+</selector>

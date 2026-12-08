@@ -1,0 +1,84 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-parcelize'
+}
+
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+
+android {
+    namespace 'com.aol.calculator'
+    compileSdk 34
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId "com.aol.example"
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName "1.2"
+        buildConfigField "boolean", "FEATURE_GLYPH_A11Y", "true"
+        buildConfigField "boolean", "FEATURE_DEV_TOOLS", "true"
+    }
+
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            release {
+                storeFile     file(keystoreProps['storeFile'])
+                storePassword       keystoreProps['storePassword']
+                keyAlias            keystoreProps['keyAlias']
+                keyPassword         keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    // Keine Produkt-Flavors mehr: das Geraeteprofil kommt zur Laufzeit aus einer
+    // importierten Datei (device_profiles/*.json, siehe config/DeviceProfileStore.kt),
+    // nicht aus einem eingebauten Profil pro Flavor. Uebrig bleiben die beiden
+    // Build-Typen debug und release.
+    //
+    // Die beiden Feature-Flags galten vorher pro Flavor. Beide stehen jetzt auf dem
+    // Stand des frueheren pixel9a-Flavors, damit sich der einzige Build genauso
+    // verhaelt wie bisher der benutzte. Was das Autodraw am Ende freigibt, steht im
+    // Profil: DeviceConfig.features.glyphA11yEnabled.
+
+    buildTypes {
+        release {
+            if (keystorePropsFile.exists()) signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions { jvmTarget = '1.8' }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    // Brain-Check ("Aussetzer"): persists casesSinceLastSkip across app restarts.
+    implementation 'androidx.datastore:datastore-preferences:1.0.0'
+    // APK-Signatur zur Laufzeit fuer den Paketnamen-Klon (config/PackageRepack.kt).
+    implementation 'com.android.tools.build:apksig:8.2.0'
+    // Nur fuer den selbstsignierten X.509-Baustein des Repack-Schluessels noetig;
+    // AndroidKeyStore scheidet dafuer aus (apksig verlangt NONEwithRSA).
+    implementation 'org.bouncycastle:bcprov-jdk15to18:1.78.1'
+    implementation 'org.bouncycastle:bcpkix-jdk15to18:1.78.1'
+}

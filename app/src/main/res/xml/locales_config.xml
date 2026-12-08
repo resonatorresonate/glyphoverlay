@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Locales this app ships translations for. Android 13+ (API 33) reads this to
+    offer a per-app language picker in the system settings; on older releases the
+    file is ignored and the UI simply follows the system language.
+
+    The first entry is the default/fallback locale (res/values/strings.xml).
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="de" />
+</locale-config>

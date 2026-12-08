@@ -1,0 +1,593 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settingsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF060F14">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ══ TITLE ══════════════════════════════════════════════════════ -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF060F14" android:orientation="vertical"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="20dp" android:paddingBottom="16dp">
+            <TextView android:id="@+id/tvSettingsTitle"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="monospace" android:text="@string/settings_title"
+                android:textColor="#FFFF3333" android:textSize="22sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- ══ OVERLAY ════════════════════════════════════════════════════ -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF071520" android:fontFamily="monospace"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="20dp" android:paddingBottom="8dp"
+            android:text="@string/section_overlay" android:textColor="#FFB89800"
+            android:textSize="11sp" android:textStyle="bold"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- Large Glyph -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:fontFamily="monospace"
+                android:text="@string/pref_show_large_glyph" android:textColor="#FFCCCCCC"/>
+            <Switch android:id="@+id/switchOverlayGlyph" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:thumbTint="@color/switch_thumb" android:trackTint="@color/switch_track"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- Mini Glyphs -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:fontFamily="monospace"
+                android:text="@string/pref_show_mini_glyphs" android:textColor="#FFCCCCCC"/>
+            <Switch android:id="@+id/switchMiniGlyphs" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:thumbTint="@color/switch_thumb" android:trackTint="@color/switch_track"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- Glyph Color -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:orientation="vertical"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="12dp" android:paddingBottom="4dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp" android:fontFamily="monospace"
+                android:text="@string/label_glyph_color" android:textColor="#FF7AB8C0" android:textSize="11sp"/>
+            <RadioGroup android:id="@+id/rgGlyphColor"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp">
+                <RadioButton android:id="@+id/rbColorStandard" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:buttonTint="#FFFF9900"
+                    android:fontFamily="monospace" android:text="@string/color_standard_orange" android:textColor="#FFCCCCCC"/>
+                <RadioButton android:id="@+id/rbColorBlue" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:buttonTint="#FF00C2FF"
+                    android:fontFamily="monospace" android:text="@string/color_blue" android:textColor="#FFCCCCCC"/>
+                <RadioButton android:id="@+id/rbColorGreen" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:buttonTint="#FF28F428"
+                    android:fontFamily="monospace" android:text="@string/color_green" android:textColor="#FFCCCCCC"/>
+                <RadioButton android:id="@+id/rbColorRed" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:buttonTint="#FFFF0000"
+                    android:fontFamily="monospace" android:text="@string/color_red" android:textColor="#FFCCCCCC"/>
+            </RadioGroup>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- Mini Glyph Color -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:orientation="vertical"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="12dp" android:paddingBottom="4dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp" android:fontFamily="monospace"
+                android:text="@string/label_mini_glyph_color" android:textColor="#FF7AB8C0" android:textSize="11sp"/>
+            <RadioGroup android:id="@+id/rgMiniGlyphColor"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp">
+                <RadioButton android:id="@+id/rbMiniColorStandard" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="monospace"
+                    android:text="@string/color_current_default" android:textColor="#FFCCCCCC"/>
+                <RadioButton android:id="@+id/rbMiniColorWhite" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="monospace"
+                    android:text="@string/color_white" android:textColor="#FFCCCCCC"/>
+                <RadioButton android:id="@+id/rbMiniColorLightGray" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="monospace"
+                    android:text="@string/color_light_gray" android:textColor="#FFCCCCCC"/>
+            </RadioGroup>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- Glyph Thickness -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:orientation="vertical"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="12dp" android:paddingBottom="4dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp" android:fontFamily="monospace"
+                android:text="@string/label_glyph_thickness" android:textColor="#FF7AB8C0" android:textSize="11sp"/>
+            <RadioGroup android:id="@+id/rgThickness"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp">
+                <RadioButton android:id="@+id/rbThickLight" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="monospace"
+                    android:text="@string/thickness_light" android:textColor="#FFCCCCCC"/>
+                <RadioButton android:id="@+id/rbThickMedium" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="monospace"
+                    android:text="@string/thickness_medium" android:textColor="#FFCCCCCC"/>
+                <RadioButton android:id="@+id/rbThickLarge" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:fontFamily="monospace"
+                    android:text="@string/thickness_large" android:textColor="#FFCCCCCC"/>
+            </RadioGroup>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- ══ APP SETTINGS ═══════════════════════════════════════════════ -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF071520" android:fontFamily="monospace"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="20dp" android:paddingBottom="8dp"
+            android:text="@string/section_app_settings" android:textColor="#FFB89800"
+            android:textSize="11sp" android:textStyle="bold"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- Light Mode -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:fontFamily="monospace"
+                android:text="@string/pref_light_mode" android:textColor="#FFCCCCCC"/>
+            <Switch android:id="@+id/switchLightMode" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:thumbTint="@color/switch_thumb" android:trackTint="@color/switch_track"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+
+
+        <!-- Screen Capture Prompt -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/pref_prompt_capture_restart"
+                    android:textColor="#FFCCCCCC"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/pref_prompt_capture_restart_sub"
+                    android:textColor="#FF556677" android:textSize="11sp"/>
+            </LinearLayout>
+            <Switch android:id="@+id/switchPromptCaptureRestart" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:thumbTint="@color/switch_thumb" android:trackTint="@color/switch_track"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- Setup Assistant -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/pref_setup_assistant"
+                    android:textColor="#FFCCCCCC"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/pref_setup_assistant_sub"
+                    android:textColor="#FF556677" android:textSize="11sp"/>
+            </LinearLayout>
+            <Button android:id="@+id/btnOpenSetup" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace" android:text="@string/action_open"
+                android:textColor="#FFFFFFFF" android:textSize="12sp"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- ══ BRAIN-CHECK ("Aussetzer") ════════════════════════════════ -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF071520" android:fontFamily="monospace"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="20dp" android:paddingBottom="8dp"
+            android:text="@string/section_brain_check" android:textColor="#FFB89800"
+            android:textSize="11sp" android:textStyle="bold"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- Enable -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/pref_brain_check_enable"
+                    android:textColor="#FFCCCCCC"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="@string/pref_brain_check_enable_sub"
+                    android:textColor="#FF556677" android:textSize="11sp"/>
+            </LinearLayout>
+            <Switch android:id="@+id/switchBrainCheckEnabled" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:thumbTint="@color/switch_thumb" android:trackTint="@color/switch_track"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- Distraction level (sub-item) -->
+        <LinearLayout android:id="@+id/layoutBrainCheckDetails"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="#FF0D1925" android:orientation="vertical"
+                android:paddingStart="28dp" android:paddingEnd="16dp"
+                android:paddingTop="12dp" android:paddingBottom="8dp">
+                <TextView android:id="@+id/tvBrainCheckDistractionLabel"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp" android:fontFamily="monospace"
+                    android:text="@string/brain_check_distraction_preview" android:textColor="#FF99AABB" android:textSize="13sp"/>
+                <SeekBar android:id="@+id/seekBrainCheckDistraction"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:max="3"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+            <!-- Status -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="#FF0D1925" android:orientation="vertical"
+                android:paddingStart="28dp" android:paddingEnd="16dp"
+                android:paddingTop="10dp" android:paddingBottom="10dp">
+                <TextView android:id="@+id/tvBrainCheckStatusDisplay"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text=""
+                    android:textColor="#FF556677" android:textSize="11sp"/>
+                <TextView android:id="@+id/tvBrainCheckStatusA11y"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp" android:fontFamily="monospace" android:text=""
+                    android:textColor="#FF556677" android:textSize="11sp"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+            <Button android:id="@+id/btnBrainCheckReset"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:backgroundTint="#FF111E28" android:fontFamily="monospace"
+                android:text="@string/brain_check_reset_button" android:textColor="#FF334455"
+                android:textSize="12sp"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+        </LinearLayout>
+
+        <!-- ══ DEVICE PROFILE ════════════════════════════════════════════ -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF071520" android:fontFamily="monospace"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="20dp" android:paddingBottom="8dp"
+            android:text="@string/section_device_profile" android:textColor="#FFB89800"
+            android:textSize="11sp" android:textStyle="bold"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/profile_title"
+                    android:textColor="#FFCCCCCC"/>
+                <TextView android:id="@+id/tvDeviceProfileStatus"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/profile_missing"
+                    android:textColor="#FF556677" android:textSize="11sp"/>
+            </LinearLayout>
+            <Button android:id="@+id/btnExportDeviceProfile"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp" android:backgroundTint="#FF1A2A38"
+                android:fontFamily="monospace" android:text="@string/action_export"
+                android:textColor="#FFCCCCCC" android:textSize="11sp"/>
+            <Button android:id="@+id/btnImportDeviceProfile"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:backgroundTint="#FF1A2A38" android:fontFamily="monospace"
+                android:text="@string/action_import" android:textColor="#FFCCCCCC"
+                android:textSize="11sp"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <Button android:id="@+id/btnRemoveDeviceProfile"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:backgroundTint="#FF111E28" android:fontFamily="monospace"
+            android:text="@string/profile_remove_button" android:textColor="#FF334455"
+            android:textSize="12sp"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- ══ PACKAGE NAME ════════════════════════════════════════════ -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF071520" android:fontFamily="monospace"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="20dp" android:paddingBottom="8dp"
+            android:text="@string/section_package_name" android:textColor="#FFB89800"
+            android:textSize="11sp" android:textStyle="bold"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/package_name_title"
+                    android:textColor="#FFCCCCCC"/>
+                <TextView android:id="@+id/tvPackageName"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:textColor="#FF556677"
+                    android:textSize="11sp"/>
+            </LinearLayout>
+            <Button android:id="@+id/btnRepackPackage"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:backgroundTint="#FF1A2A38" android:fontFamily="monospace"
+                android:text="@string/package_repack_button" android:textColor="#FFCCCCCC"
+                android:textSize="11sp"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- ══ DATABASE ═════════════════════════════════════════════════ -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF071520" android:fontFamily="monospace"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="20dp" android:paddingBottom="8dp"
+            android:text="@string/section_database" android:textColor="#FFB89800"
+            android:textSize="11sp" android:textStyle="bold"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/db_glyph_data"
+                    android:textColor="#FFCCCCCC"/>
+                <TextView android:id="@+id/tvGlyphDataStatus"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/db_builtin"
+                    android:textColor="#FF556677" android:textSize="11sp"/>
+            </LinearLayout>
+            <Button android:id="@+id/btnExportGlyphData"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp" android:backgroundTint="#FF1A2A38"
+                android:fontFamily="monospace" android:text="@string/action_export"
+                android:textColor="#FFCCCCCC" android:textSize="11sp"/>
+            <Button android:id="@+id/btnImportGlyphData"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:backgroundTint="#FF1A2A38" android:fontFamily="monospace"
+                android:text="@string/action_import" android:textColor="#FFCCCCCC" android:textSize="11sp"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/db_sequence_db"
+                    android:textColor="#FFCCCCCC"/>
+                <TextView android:id="@+id/tvSequenceDBStatus"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:fontFamily="monospace" android:text="@string/db_builtin"
+                    android:textColor="#FF556677" android:textSize="11sp"/>
+            </LinearLayout>
+            <Button android:id="@+id/btnExportSequenceDB"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp" android:backgroundTint="#FF1A2A38"
+                android:fontFamily="monospace" android:text="@string/action_export"
+                android:textColor="#FFCCCCCC" android:textSize="11sp"/>
+            <Button android:id="@+id/btnImportSequenceDB"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:backgroundTint="#FF1A2A38" android:fontFamily="monospace"
+                android:text="@string/action_import" android:textColor="#FFCCCCCC" android:textSize="11sp"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <Button android:id="@+id/btnResetDatabase"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:backgroundTint="#FF111E28" android:fontFamily="monospace"
+            android:text="@string/db_reset_button" android:textColor="#FF334455"
+            android:textSize="12sp"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- ══ GLYPHA11Y — hidden until password correct ══════════════════ -->
+        <!-- layoutA11yLockedHint kept as invisible placeholder for code compat -->
+        <LinearLayout android:id="@+id/layoutA11yLockedHint"
+            android:layout_width="match_parent" android:layout_height="0dp"
+            android:visibility="gone"/>
+
+        <LinearLayout android:id="@+id/sectionWrapperA11y"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="#FF071520" android:fontFamily="monospace"
+                android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:paddingTop="20dp" android:paddingBottom="8dp"
+                android:text="@string/section_glypha11y" android:textColor="#FFB89800"
+                android:textSize="11sp" android:textStyle="bold"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+            <LinearLayout android:id="@+id/layoutA11ySection"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Enable switch -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:background="#FF111E28" android:gravity="center_vertical"
+                    android:orientation="horizontal" android:padding="16dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:fontFamily="monospace"
+                        android:text="@string/pref_enable_glypha11y" android:textColor="#FFCCCCCC"/>
+                    <Switch android:id="@+id/switchGlyphA11y" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:thumbTint="@color/switch_thumb" android:trackTint="@color/switch_track"/>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+                <!-- Speed Profile -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:background="#FF111E28" android:orientation="vertical"
+                    android:paddingStart="16dp" android:paddingEnd="16dp"
+                    android:paddingTop="12dp" android:paddingBottom="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp" android:fontFamily="monospace"
+                        android:text="@string/label_draw_speed_profile" android:textColor="#FF7AB8C0" android:textSize="11sp"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="72dp"
+                        android:orientation="horizontal" android:gravity="center"
+                        android:layout_marginBottom="6dp">
+                        <ImageButton android:id="@+id/imgProfileHuman"
+                            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                            android:background="#00000000" android:src="@drawable/man"
+                            android:scaleType="fitCenter" android:adjustViewBounds="true"
+                            android:padding="14dp" android:contentDescription="@string/profile_balanced"/>
+                        <ImageButton android:id="@+id/imgProfileFlash"
+                            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                            android:background="#00000000" android:src="@drawable/energy"
+                            android:scaleType="fitCenter" android:adjustViewBounds="true"
+                            android:padding="14dp" android:contentDescription="@string/profile_flash"/>
+                    </LinearLayout>
+                    <SeekBar android:id="@+id/seekA11ySpeedProfile"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:max="1" android:progress="0" android:layout_marginBottom="6dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:text="@string/a11y_speed_hint"
+                        android:textColor="#FF7AB8C0" android:textSize="11sp"/>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+                <Button android:id="@+id/btnPassword"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_margin="16dp" android:visibility="gone"
+                    android:backgroundTint="#FF111E28" android:fontFamily="monospace"
+                    android:text="@string/btn_enter_password" android:textColor="#FF556677" android:textSize="12sp"/>
+
+            </LinearLayout>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- ══ DEBUG — hidden until unlocked ══════════════════════════════ -->
+        <LinearLayout android:id="@+id/layoutDebugSection"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="#FF071520" android:fontFamily="monospace"
+                android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:paddingTop="20dp" android:paddingBottom="8dp"
+                android:text="@string/section_debug" android:textColor="#FFB89800"
+                android:textSize="11sp" android:textStyle="bold"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+            <!-- Debug Screenshots switch -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="#FF111E28" android:gravity="center_vertical"
+                android:orientation="horizontal" android:padding="16dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:fontFamily="monospace" android:text="@string/pref_debug_screenshots"
+                        android:textColor="#FFCCCCCC"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:text="@string/pref_debug_screenshots_sub"
+                        android:textColor="#FF556677" android:textSize="11sp"/>
+                </LinearLayout>
+                <Switch android:id="@+id/switchDebugScreenshots" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:thumbTint="@color/switch_thumb" android:trackTint="@color/switch_track"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+            <!-- Debug Overlay switch -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="#FF111E28" android:gravity="center_vertical"
+                android:orientation="horizontal" android:padding="16dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:fontFamily="monospace"
+                    android:text="@string/pref_debug_overlay" android:textColor="#FF99AABB"/>
+                <Switch android:id="@+id/switchDebugOverlay" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:thumbTint="@color/switch_thumb" android:trackTint="@color/switch_track"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+            <!-- Export + Clear -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="#FF111E28" android:orientation="horizontal" android:padding="16dp">
+                <Button android:id="@+id/btnExportDebugScreenshots"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginEnd="8dp" android:backgroundTint="#FF1A2A38"
+                    android:fontFamily="monospace" android:text="@string/action_export"
+                    android:textColor="#FFCCCCCC" android:textSize="12sp"/>
+                <Button android:id="@+id/btnClearDebugScreenshots"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:backgroundTint="#FF1A2A38" android:fontFamily="monospace"
+                    android:text="@string/action_clear" android:textColor="#FF556677" android:textSize="12sp"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+            <Button android:id="@+id/btnGrabScreenData"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:backgroundTint="#FF1A2A38" android:fontFamily="monospace"
+                android:text="@string/btn_grab_screen_data" android:textColor="#FF7AB8C0"
+                android:textSize="12sp"/>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        </LinearLayout>
+
+        <!-- ══ LOGS ════════════════════════════════════════════════════════ -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF071520" android:fontFamily="monospace"
+            android:paddingStart="16dp" android:paddingEnd="16dp"
+            android:paddingTop="20dp" android:paddingBottom="8dp"
+            android:text="@string/section_logs" android:textColor="#FFB89800"
+            android:textSize="11sp" android:textStyle="bold"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FF111E28" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:fontFamily="monospace"
+                android:text="@string/log_crash_and_event" android:textColor="#FF99AABB"/>
+            <Button android:id="@+id/btnExportCrashLog"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp" android:backgroundTint="#FF1A2A38"
+                android:fontFamily="monospace" android:text="@string/action_export"
+                android:textColor="#FFCCCCCC" android:textSize="12sp"/>
+            <Button android:id="@+id/btnClearCrashLog"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:backgroundTint="#FF1A2A38" android:fontFamily="monospace"
+                android:text="@string/action_clear" android:textColor="#FF556677" android:textSize="12sp"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FF0F2030"/>
+
+        <!-- ══ SAVE ════════════════════════════════════════════════════════ -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp"
+            android:layout_marginTop="8dp" android:layout_marginBottom="16dp">
+            <Button android:id="@+id/btnSaveSettings"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:backgroundTint="#FFCC0000" android:fontFamily="monospace"
+                android:text="@string/btn_save_settings" android:textColor="#FFFFFFFF"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

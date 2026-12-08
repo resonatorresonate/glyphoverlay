@@ -34,11 +34,14 @@ reverse-engineering notes and analysed APK it started from are not part of it.
 ## Quick start
 
 1. Download the APK from the **Releases** page of this repository and install it.
-2. Open the app and follow the built-in setup assistant. It lists exactly which
-   permissions are still missing.
-3. Load a **device profile** (see below). Without one the overlay refuses to start,
+2. On first start the app asks you to **choose your own package name**. The released build
+   ships as `com.aol.example` and keeps the overlay locked until you create your own copy;
+   the dialog opens the rename screen for you directly.
+3. In the new copy: open the app and follow the built-in setup assistant. It lists exactly
+   which permissions are still missing.
+4. Load a **device profile** (see below). Without one the overlay refuses to start,
    because every coordinate depends on your screen.
-4. Press **START** and accept the screen-share dialog.
+5. Press **START** and accept the screen-share dialog.
 
 ### Building it yourself
 
@@ -69,8 +72,13 @@ once and stored inside the app.
 adb push mydevice.json /sdcard/Download/
 ```
 
-Ready-made profiles for a dozen devices are in [`device_profiles/`](device_profiles/), and
-[`device_profiles/README.md`](device_profiles/README.md) documents every field.
+Every field of the file is listed in the calibrator: the eight anchors map one-to-one onto
+`screenWidth`, `screenHeight`, `stateHalfWidth`, `stateActiveY`, `stateY`, `stateInputY`,
+`glyphMinX_raw`, `glyphMinY_raw`, `glyphMaxY_raw` and `glyphRadius_raw`. Unknown keys are
+ignored, so a profile stays readable for older versions of the app.
+
+Profiles for other devices are welcome as issues or pull requests — attach the `.json` and
+say which phone it is for.
 
 ## Permissions
 
@@ -99,12 +107,22 @@ strokes as if you had drawn them, which means:
 
 ## Renaming the package
 
-*Settings → PACKAGE NAME* builds a copy of the app under a name you choose, signs it with a
-throwaway key generated on the device, and asks Android to install it. It exists so users
-who prefer a non-descriptive package name have one; it is not an anti-cheat bypass.
+The published build ships as `com.aol.example` and **refuses to draw an overlay under that
+name**. On first start a dialog explains this and offers *RENAME PACKAGE NOW*, which opens
+the rename screen straight away.
 
-After a rename the copy is a **separate app**: permissions and the device profile have to be
-set up again, and the original stays installed until you remove it.
+*Settings → PACKAGE NAME* builds a copy of the app under a name you choose, signs it with a
+throwaway key generated on the device, and asks Android to install it. The purpose is that
+your installation is not identifiable by its package name. It is not an anti-cheat bypass
+and it hides nothing from the game — the app never reads game memory either way.
+
+The new copy is a **separate app**: permissions and the device profile have to be set up
+again in it. Afterwards the old, still locked copy offers to remove itself, which you
+confirm in the system dialog — Android allows no silent uninstall. If you decline, it just
+stays installed until you remove it by hand.
+
+Debug builds, and builds made with your own `-PappId`, are not locked; see
+[BUILDING.md](BUILDING.md).
 
 ## Privacy
 
@@ -125,7 +143,7 @@ Worth stating plainly, because it is verifiable rather than a promise:
 | Detection stops after unlocking the phone | Android ended the screen recording. Press START again — this is per-OS behaviour. |
 | Autodraw does nothing | The accessibility service is not connected (check the notification), or the profile has autodraw switched off. |
 | Service dies randomly | Battery optimisation. Allow the app to run in the background. |
-| Import rejected | The error message names the offending field. Compare against `device_profiles/README.md`. |
+| Import rejected | The error message names the offending field. Re-check it against the field names in section 3 of the calibrator. |
 
 ## Limitations
 
@@ -137,17 +155,18 @@ Worth stating plainly, because it is verifiable rather than a promise:
 - Only the glyphs known in the bundled database get named; unknown shapes are shown as
   positions only.
 
-## Developer tools and the two passcodes
+## Developer tools and the passcodes
 
-Two screens are gated behind a passcode, and both codes are in the source:
+Two dialogs are gated behind a passcode, and all three codes are in the source:
 
 | Where | Code | Opens |
 |---|---|---|
+| Settings → tap the title five times | `imyoura11y` | the accessibility section, and switches on automatic drawing |
 | Settings → tap the title five times | `debugme!` | developer tools: debug screenshots, node/radius/bitset tuning, screen-data dump, log export |
 | Brain-check opt-out dialog | `icarusandthesun` | turning the occasional deliberate miss off |
 
 These are **convenience gates, not security**: the source is published, so anyone can read
-the codes. They exist because both switches change behaviour in ways that confuse people
+the codes. They exist because these switches change behaviour in ways that confuse people
 who do not expect them, and because the developer tools store screenshots of your screen in
 the app's private storage — you have to ask for that on purpose. Nothing here is meant to be
 hidden from a user who reads the code.

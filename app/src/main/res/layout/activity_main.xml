@@ -33,6 +33,16 @@
         android:textSize="11sp"
         android:textColor="#FF444444"
         android:fontFamily="monospace"
+        android:layout_marginBottom="2dp"/>
+
+    <TextView
+        android:id="@+id/tvPackageName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="11sp"
+        android:textColor="#FF444444"
+        android:fontFamily="monospace"
+        android:textIsSelectable="true"
         android:layout_marginBottom="40dp"/>
 
     <TextView

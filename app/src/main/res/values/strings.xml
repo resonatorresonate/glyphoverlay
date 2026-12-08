@@ -42,6 +42,11 @@
     <string name="status_active">✔ Active</string>
     <string name="status_stopped">■ Stopped</string>
     <string name="status_blocked">✖ Blocked</string>
+    <string name="status_rename_required">! Package name must be changed first</string>
+    <string name="gate_title">Change the package name first</string>
+    <string name="gate_message">This build still runs under the published package name (%1$s), so the overlay stays locked.\n\nCreate your own copy right away. It becomes a separate app: grant the permissions again there and import the device profile.</string>
+    <string name="gate_rename_now">Rename package now</string>
+    <string name="gate_close">Not now</string>
     <string name="status_limited">■ Limited</string>
     <string name="status_overlay_permission_required">✖ Overlay permission required</string>
     <string name="status_profile_required">✖ Device profile required</string>
@@ -286,5 +291,8 @@
     <string name="package_repack_installed">Installed as %1$s - the old app can be removed now</string>
     <string name="package_repack_aborted">Installation cancelled</string>
     <string name="package_repack_dex_left">Note: %1$d reference(s) to the old name remain in the code</string>
+    <string name="package_uninstall_title">Remove this version?</string>
+    <string name="package_uninstall_message">%1$s is installed and works on its own now. This version can be removed.</string>
+    <string name="package_uninstall_action">Remove this version</string>
 
 </resources>

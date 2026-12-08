@@ -18,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.aol.calculator.config.ActiveDeviceConfig
 import com.aol.calculator.config.AppIdentity
 import com.aol.calculator.config.DeviceProfileStore
+import com.aol.calculator.config.PackageGate
 import com.aol.calculator.config.PackageRepack
 
 class SettingsActivity : AppCompatActivity() {
@@ -101,6 +102,10 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
+    private val uninstallSelfLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { }
+
     private val repackStatusReceiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context?, intent: Intent?) {
             intent ?: return
@@ -132,6 +137,7 @@ class SettingsActivity : AppCompatActivity() {
                     Toast.LENGTH_LONG
                 ).show()
                 updatePackageStatus()
+                offerSelfUninstall(repackTargetName)
             }
             else -> {
                 repackBusy = false
@@ -145,6 +151,36 @@ class SettingsActivity : AppCompatActivity() {
                 ).show()
             }
         }
+    }
+
+    private fun startRepackFlow() {
+        if (repackBusy) return
+        if (!PackageRepack.canRepack(this)) {
+            Toast.makeText(this, R.string.package_repack_unsupported, Toast.LENGTH_LONG).show()
+            return
+        }
+        if (!PackageRepack.canInstall(this)) {
+            Toast.makeText(this, R.string.package_repack_needs_installer, Toast.LENGTH_LONG).show()
+            PackageRepack.requestInstallPermission(this)
+            return
+        }
+        promptRepack()
+    }
+
+    private fun offerSelfUninstall(newPackage: String?) {
+        if (!PackageGate.mustRename(this)) return
+        val intent = PackageGate.selfUninstallIntent(this) ?: return
+        AlertDialog.Builder(this)
+            .setTitle(R.string.package_uninstall_title)
+            .setMessage(getString(R.string.package_uninstall_message, newPackage ?: ""))
+            .setPositiveButton(R.string.package_uninstall_action) { _, _ ->
+                runCatching { uninstallSelfLauncher.launch(intent) }
+                    .onFailure {
+                        CrashLogger.event(this, "Self uninstall launch failed: ${it.message}")
+                    }
+            }
+            .setNegativeButton(R.string.action_cancel, null)
+            .show()
     }
 
     private fun askUserToConfirm(intent: Intent) {
@@ -376,18 +412,15 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         updatePackageStatus()
-        findViewById<Button>(R.id.btnRepackPackage).setOnClickListener {
-            if (repackBusy) return@setOnClickListener
-            if (!PackageRepack.canRepack(this)) {
-                Toast.makeText(this, R.string.package_repack_unsupported, Toast.LENGTH_LONG).show()
-                return@setOnClickListener
+        findViewById<Button>(R.id.btnRepackPackage).setOnClickListener { startRepackFlow() }
+
+        if (intent?.getBooleanExtra(PackageGate.EXTRA_RENAME_NOW, false) == true) {
+            findViewById<View>(R.id.settingsRoot).post {
+                val root = findViewById<ScrollView>(R.id.settingsRoot)
+                val btn = findViewById<Button>(R.id.btnRepackPackage)
+                runCatching { root.smoothScrollTo(0, btn.top) }
+                startRepackFlow()
             }
-            if (!PackageRepack.canInstall(this)) {
-                Toast.makeText(this, R.string.package_repack_needs_installer, Toast.LENGTH_LONG).show()
-                PackageRepack.requestInstallPermission(this)
-                return@setOnClickListener
-            }
-            promptRepack()
         }
 
         updateDatabaseStatus()

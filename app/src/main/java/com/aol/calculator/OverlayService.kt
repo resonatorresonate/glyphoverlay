@@ -2,6 +2,7 @@ package com.aol.calculator
 import com.aol.calculator.config.AppIdentity
 import com.aol.calculator.config.DeviceConfig
 import com.aol.calculator.config.DeviceProfileStore
+import com.aol.calculator.config.PackageGate
 
 import android.app.*
 import android.content.BroadcastReceiver
@@ -113,6 +114,11 @@ class OverlayService : Service() {
         }
     }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (PackageGate.mustRename(this)) {
+            CrashLogger.warning(this, "Package gate active — overlay refused to start")
+            stopSelf()
+            return START_NOT_STICKY
+        }
         val resultCode = intent?.getIntExtra("resultCode", -1)
             ?: run { stopSelf(); return START_NOT_STICKY }
         CrashLogger.event(this, "OverlayService start command received")

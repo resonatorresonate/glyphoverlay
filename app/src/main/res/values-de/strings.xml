@@ -38,6 +38,11 @@
     <string name="status_active">✔ Aktiv</string>
     <string name="status_stopped">■ Gestoppt</string>
     <string name="status_blocked">✖ Blockiert</string>
+    <string name="status_rename_required">! Paketname muss zuerst geändert werden</string>
+    <string name="gate_title">Paketname zuerst ändern</string>
+    <string name="gate_message">Diese Fassung läuft noch unter dem veröffentlichten Paketnamen (%1$s), deshalb bleibt das Overlay gesperrt.\n\nLege jetzt sofort eine eigene Kopie an. Die ist eine eigene App: dort die Freigaben erneut setzen und das Geräteprofil importieren.</string>
+    <string name="gate_rename_now">Paketname jetzt ändern</string>
+    <string name="gate_close">Später</string>
     <string name="status_limited">■ Eingeschränkt</string>
     <string name="status_overlay_permission_required">✖ Overlay-Berechtigung nötig</string>
     <string name="status_profile_required">✖ Geräteprofil erforderlich</string>
@@ -283,5 +288,8 @@
     <string name="package_repack_installed">Als %1$s installiert - die alte App kannst du jetzt entfernen</string>
     <string name="package_repack_aborted">Installation abgebrochen</string>
     <string name="package_repack_dex_left">Hinweis: %1$d Verweis(e) auf den alten Namen bleiben im Code</string>
+    <string name="package_uninstall_title">Diese Fassung entfernen?</string>
+    <string name="package_uninstall_message">%1$s ist jetzt installiert und arbeitet eigenständig. Diese Fassung kann entfernt werden.</string>
+    <string name="package_uninstall_action">Diese Fassung entfernen</string>
 
 </resources>

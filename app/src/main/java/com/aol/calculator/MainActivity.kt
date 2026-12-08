@@ -22,12 +22,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.aol.calculator.config.AppIdentity
 import com.aol.calculator.config.DeviceProfileStore
+import com.aol.calculator.config.PackageGate
+import com.aol.calculator.config.PackageRepack
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var mediaProjectionManager: MediaProjectionManager
     private lateinit var statusText: TextView
     private var setupDialog: AlertDialog? = null
+    private var renameGateDialog: AlertDialog? = null
     private var suppressStartupHealthDialog = false
 
     private val notificationPermissionLauncher = registerForActivityResult(
@@ -70,6 +73,11 @@ class MainActivity : AppCompatActivity() {
     private val mediaProjectionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
+        if (PackageGate.mustRename(this)) {
+            blockStartForRename()
+            CrashLogger.warning(this, "Screen capture granted but package gate is active")
+            return@registerForActivityResult
+        }
         if (result.resultCode == Activity.RESULT_OK && result.data != null) {
             GlyphSettings.setScreenCaptureStopped(this, false)
             statusText.text = getString(R.string.status_active)
@@ -94,6 +102,7 @@ class MainActivity : AppCompatActivity() {
         CrashLogger.event(this, "MainActivity created — v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
         statusText = findViewById(R.id.statusText)
         findViewById<TextView>(R.id.tvVersion).text = "v${BuildConfig.VERSION_NAME}"
+        findViewById<TextView>(R.id.tvPackageName).text = packageName
         mediaProjectionManager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         if (PlatformCapabilities.requiresNotificationPermission() &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
@@ -116,6 +125,7 @@ class MainActivity : AppCompatActivity() {
         applyLightMode()
         updateHealthStatus(showDialog = false)
         handleIntent(intent)
+        if (PackageGate.mustRename(this)) blockStartForRename()
         if (!GlyphSettings.isSetupCompleted(this)) {
             startActivity(Intent(this, SetupActivity::class.java))
         }
@@ -131,6 +141,8 @@ class MainActivity : AppCompatActivity() {
         updateHealthStatus(showDialog = false)
         handleIntent(intent)
         suppressStartupHealthDialog = false
+        if (!PackageGate.mustRename(this)) findViewById<Button>(R.id.btnStart).isEnabled = true
+        if (PackageGate.mustRename(this)) blockStartForRename()
     }
     private fun handleIntent(intent: Intent?) {
         if (intent?.action == AppIdentity.actionScreenCapture(packageName)) {
@@ -167,6 +179,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private fun startOverlayFlow() {
+        if (PackageGate.mustRename(this)) {
+            blockStartForRename()
+            return
+        }
         if (DeviceProfileStore.load(this) == null) {
             statusText.text = getString(R.string.status_profile_required)
             statusText.setTextColor(0xFFFF3333.toInt())
@@ -232,6 +248,34 @@ class MainActivity : AppCompatActivity() {
         }
         return items
     }
+    private var renameGateLogged = false
+
+    private fun blockStartForRename() {
+        statusText.text = getString(R.string.status_rename_required)
+        statusText.setTextColor(0xFFFF3333.toInt())
+        findViewById<Button>(R.id.btnStart).isEnabled = false
+        if (!renameGateLogged) {
+            renameGateLogged = true
+            CrashLogger.event(this, "Package gate active — overlay blocked until renamed")
+        }
+        if (renameGateDialog?.isShowing == true) return
+        renameGateDialog = AlertDialog.Builder(this)
+            .setTitle(R.string.gate_title)
+            .setMessage(getString(R.string.gate_message, packageName))
+            .setCancelable(false)
+            .setPositiveButton(R.string.gate_rename_now) { _, _ -> openRenameFlow() }
+            .setNegativeButton(R.string.gate_close) { dialog, _ -> dialog.dismiss() }
+            .create()
+        renameGateDialog?.show()
+    }
+
+    private fun openRenameFlow() {
+        val intent = Intent(this, SettingsActivity::class.java)
+        if (PackageRepack.canRepack(this)) intent.putExtra(PackageGate.EXTRA_RENAME_NOW, true)
+        else CrashLogger.event(this, "Package gate: repack unavailable, opened settings instead")
+        startActivity(intent)
+    }
+
     private fun showHealthDialog(items: List<SetupItem>) {
         if (items.isEmpty()) {
             AlertDialog.Builder(this)

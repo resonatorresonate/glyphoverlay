@@ -69,9 +69,9 @@ object A11yWatchdog {
     private fun onServiceDead(ctx: Context, reason: String) {
         if (lastKnownAlive) {
             CrashLogger.warning(ctx, "GlyphA11y service stopped: $reason")
+            showNotification(ctx)
         }
         lastKnownAlive = false
-        showNotification(ctx)
     }
 
     private fun createChannel(ctx: Context) {
@@ -93,6 +93,7 @@ object A11yWatchdog {
             .setContentText(ctx.getString(R.string.notif_a11y_text))
             .setStyle(NotificationCompat.BigTextStyle().bigText(buildMessage(ctx)))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setOnlyAlertOnce(true)
             .setContentIntent(a11yPi)
             .setAutoCancel(false)
             .addAction(0, ctx.getString(R.string.notif_action_accessibility_settings), a11yPi)

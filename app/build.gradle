@@ -22,8 +22,8 @@ android {
         applicationId "com.aol.example"
         minSdk 26
         targetSdk 34
-        versionCode 3
-        versionName "1.2"
+        versionCode 4
+        versionName "1.3"
         buildConfigField "boolean", "FEATURE_GLYPH_A11Y", "true"
         buildConfigField "boolean", "FEATURE_DEV_TOOLS", "true"
     }

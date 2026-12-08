@@ -137,24 +137,6 @@ Worth stating plainly, because it is verifiable rather than a promise:
 - Only the glyphs known in the bundled database get named; unknown shapes are shown as
   positions only.
 
-## Repository layout
-
-```
-LICENSE                      GNU GPLv3, full text
-app/src/main/                all Kotlin sources and resources (single source set)
-device_profiles/             ready-made profiles + format documentation
-profile_calibrator.html      screenshot -> importable JSON profile
-BUILDING.md                  how to compile, with and without a keystore
-NOTES.txt                    architecture notes and known pitfalls for contributors
-```
-
-Three older helpers (`device_calibrator.html`, `node_calibrator.html`,
-`profile_manager.html`) are still in the repository. They date from the time when profiles
-were compiled into the app, so they print **Kotlin snippets** and refer to build flavours,
-`sourceSets`, `config/profiles/` and `DeviceConfigRegistry` — none of which exist any more.
-Useful for reading off measurements, not for producing a profile; use
-`profile_calibrator.html` for that.
-
 ## Developer tools and the two passcodes
 
 Two screens are gated behind a passcode, and both codes are in the source:

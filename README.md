@@ -54,8 +54,7 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 The app contains no built-in device profiles. Geometry is loaded from a small JSON file
 once and stored inside the app.
 
-**Create a profile from a screenshot** — open [`profile_calibrator.html`]([profile_calibrator.html](https://resonatorresonate.github.io/deviceprofilecreator/))
-in any browser (it runs entirely locally, no upload):
+**Create a profile from a screenshot** — open ([Profile Creator](https://resonatorresonate.github.io/deviceprofilecreator/))
 
 1. Take a screenshot of the Ingress glyph menu at full resolution.
 2. Drop it into the tool and press **Auto-calibrate**, or set the eight anchor points by hand.
